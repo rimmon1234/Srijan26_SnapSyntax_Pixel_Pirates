@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OmniPresence | Centralized Attendance Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#62fae3",
+                    "tertiary-fixed-dim": "#c488ff",
+                    "on-secondary": "#005c52",
+                    "surface-container": "#1a1919",
+                    "outline": "#777575",
+                    "on-secondary-container": "#dcfff7",
+                    "on-surface-variant": "#adaaaa",
+                    "on-secondary-fixed": "#004840",
+                    "on-tertiary-fixed-variant": "#560094",
+                    "surface-dim": "#0e0e0e",
+                    "surface": "#0e0e0e",
+                    "on-tertiary-container": "#000000",
+                    "error-dim": "#d7383b",
+                    "primary": "#99f7ff",
+                    "background": "#0e0e0e",
+                    "error": "#ff716c",
+                    "surface-container-lowest": "#000000",
+                    "primary-dim": "#00e2ee",
+                    "tertiary-container": "#af5cfe",
+                    "on-error-container": "#ffa8a3",
+                    "on-primary-fixed-variant": "#006065",
+                    "primary-fixed-dim": "#00e2ee",
+                    "secondary-container": "#006b5f",
+                    "tertiary-dim": "#9c48ea",
+                    "outline-variant": "#494847",
+                    "on-tertiary-fixed": "#270048",
+                    "surface-container-highest": "#262626",
+                    "inverse-surface": "#fcf8f8",
+                    "on-tertiary": "#33005b",
+                    "on-error": "#490006",
+                    "on-background": "#ffffff",
+                    "error-container": "#9f0519",
+                    "on-primary-container": "#00555a",
+                    "primary-fixed": "#00f1fe",
+                    "surface-container-high": "#201f1f",
+                    "secondary": "#62fae3",
+                    "secondary-dim": "#50ebd5",
+                    "tertiary-fixed": "#ce9bff",
+                    "primary-container": "#00f1fe",
+                    "tertiary": "#c180ff",
+                    "on-surface": "#ffffff",
+                    "surface-bright": "#2c2c2c",
+                    "inverse-primary": "#006a70",
+                    "inverse-on-surface": "#565554",
+                    "on-primary-fixed": "#004145",
+                    "surface-tint": "#99f7ff",
+                    "on-secondary-fixed-variant": "#00675c",
+                    "on-primary": "#005f64",
+                    "surface-container-low": "#131313",
+                    "surface-variant": "#262626",
+                    "secondary-fixed-dim": "#50ebd5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(38, 38, 38, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(73, 72, 71, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(45deg, #99f7ff, #62fae3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gradient {
+            background: linear-gradient(45deg, #99f7ff, #62fae3);
+            color: #004145;
+        }
+        /* Subtly animated gradient border utility */
+        .gradient-border-hover::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(45deg, transparent, rgba(153, 247, 255, 0.3), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gradient-border-hover:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-on-primary-fixed bg-background text-on-surface font-body antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-950/70 backdrop-blur-xl border-b border-white/5 transition-all">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-8 py-4">
+<a href="index.html" class="text-2xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 font-headline">OmniPresence</a>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-on-surface-variant font-medium hover:text-on-surface transition-colors font-body" href="index.html">Home</a>
+<a class="text-on-surface-variant font-medium hover:text-on-surface transition-colors font-body" href="features.html">Features</a>
+<a class="text-on-surface font-medium border-b-2 border-primary pb-1 font-body transition-colors hover:text-primary" href="pricing.html">Pricing</a>
+<a class="text-on-surface-variant font-medium hover:text-on-surface transition-colors font-body" href="about.html">About</a>
+</div>
+<!-- Shadcn-styled Button -->
+<button class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:pointer-events-none disabled:opacity-50 bg-primary text-on-primary h-10 px-6 py-2 shadow-sm hover:bg-primary/90 hover:shadow-primary/20 active:scale-95 duration-200">
+                Get Started
+</button>
+</div>
+</nav>
+
+<main class="pt-32 overflow-hidden">
+<!-- Pricing Hero -->
+<section class="max-w-7xl mx-auto px-6 md:px-8 mb-16 relative text-center">
+<div class="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-tertiary/20 rounded-full blur-[120px] pointer-events-none"></div>
+<h1 class="text-5xl md:text-7xl font-extrabold font-headline leading-[1.1] tracking-tight mb-6">
+    Simple, Transparent <span class="text-gradient">Pricing</span>.
+</h1>
+<p class="text-lg md:text-xl text-on-surface-variant mx-auto max-w-2xl leading-relaxed tracking-wide">
+    Plans that scale alongside your institution's footprint. No hidden fees.
+</p>
+</section>
+
+<!-- Pricing Cards -->
+<section class="max-w-7xl mx-auto px-6 md:px-8 mb-32">
+<div class="grid md:grid-cols-3 gap-8 items-stretch">
+    <!-- Basic Tier -->
+    <div class="rounded-2xl border border-outline-variant/20 bg-surface-container-low p-8 flex flex-col relative transition-all duration-300 hover:border-outline-variant/50 hover:-translate-y-1">
+        <h3 class="text-2xl font-bold font-headline mb-2 text-on-surface">Starter</h3>
+        <p class="text-on-surface-variant text-sm mb-6">For individual departments or small academies.</p>
+        <div class="mb-6">
+            <span class="text-4xl font-black font-headline tracking-tighter text-primary">$499</span><span class="text-on-surface-variant">/mo</span>
+        </div>
+        <ul class="space-y-4 mb-8 flex-1 text-sm text-on-surface-variant">
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> Up to 1,000 Students</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> QR & Pin Check-ins</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> Basic CSV Reporting</li>
+            <li class="flex items-center gap-3 text-on-surface-variant/50"><span class="material-symbols-outlined text-base">close</span> AI Drop-out Risk Prediction</li>
+            <li class="flex items-center gap-3 text-on-surface-variant/50"><span class="material-symbols-outlined text-base">close</span> LMS Integrations</li>
+        </ul>
+        <button class="w-full inline-flex items-center justify-center rounded-md font-semibold border border-primary/30 text-primary h-12 hover:bg-primary/10 transition-colors active:scale-95 duration-200">Select Starter</button>
+    </div>
+
+    <!-- Pro Tier -->
+    <div class="rounded-2xl border border-primary/50 bg-surface-container relative p-8 flex flex-col shadow-[0_0_40px_rgba(153,247,255,0.1)] transform md:-translate-y-4 hover:-translate-y-5 transition-transform duration-300">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary to-secondary text-on-primary-fixed text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-sm z-10 whitespace-nowrap">Most Popular</div>
+        <h3 class="text-2xl font-bold font-headline mb-2 text-on-surface">Campus</h3>
+        <p class="text-on-surface-variant text-sm mb-6">Complete toolkit for mid-sized colleges and universities.</p>
+        <div class="mb-6">
+            <span class="text-4xl font-black font-headline tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">$1,299</span><span class="text-on-surface-variant">/mo</span>
+        </div>
+        <ul class="space-y-4 mb-8 flex-1 text-sm text-on-surface-variant">
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> Up to 10,000 Students</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> AI Drop-out Risk Prediction</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> Immediate Guardian SMS Alerts</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> Single Sign-On (SSO)</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check</span> LMS Integrations (Canvas, Bb)</li>
+        </ul>
+        <button class="w-full inline-flex items-center justify-center rounded-md font-semibold bg-primary text-on-primary h-12 hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20 active:scale-95 duration-200">Select Campus</button>
+    </div>
+
+    <!-- Enterprise Tier -->
+    <div class="rounded-2xl border border-outline-variant/20 bg-surface-container-low p-8 flex flex-col relative transition-all duration-300 hover:border-tertiary-fixed-dim/50 hover:-translate-y-1">
+        <h3 class="text-2xl font-bold font-headline mb-2 text-on-surface">Enterprise</h3>
+        <p class="text-on-surface-variant text-sm mb-6">Maximum scale, security, and white-labeled infrastructure.</p>
+        <div class="mb-6">
+             <span class="text-4xl font-black font-headline tracking-tighter text-tertiary">Custom</span>
+        </div>
+        <ul class="space-y-4 mb-8 flex-1 text-sm text-on-surface-variant">
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-tertiary text-sm">check</span> Unlimited Students</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-tertiary text-sm">check</span> Dedicated Success Manager</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-tertiary text-sm">check</span> On-Premise Hosting Options</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-tertiary text-sm">check</span> 99.99% Guaranteed Uptime SLA</li>
+            <li class="flex items-center gap-3"><span class="material-symbols-outlined text-tertiary text-sm">check</span> Custom Feature Development</li>
+        </ul>
+        <button class="w-full inline-flex items-center justify-center rounded-md font-semibold border border-tertiary/30 text-tertiary h-12 hover:bg-tertiary/10 transition-colors active:scale-95 duration-200">Contact Sales</button>
+    </div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="max-w-4xl mx-auto px-6 md:px-8 mb-32">
+<h2 class="text-3xl font-extrabold font-headline mb-10 text-center tracking-tight">Frequently Asked Questions</h2>
+<div class="space-y-6">
+    <div class="p-6 rounded-xl border border-outline-variant/10 bg-surface-container-low transition-colors hover:border-primary/20">
+        <h4 class="font-bold text-lg mb-2">Can we upgrade our plan mid-semester?</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Absolutely. We automatically prorate the cost difference. Scaling up takes effect immediately in your dashboard.</p>
+    </div>
+    <div class="p-6 rounded-xl border border-outline-variant/10 bg-surface-container-low transition-colors hover:border-primary/20">
+        <h4 class="font-bold text-lg mb-2">How does the 30-day Free Trial work?</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed">You get complete access to the "Campus" tier for 30 days without any credit card commitment. We provide assisted onboarding to help test limits.</p>
+    </div>
+    <div class="p-6 rounded-xl border border-outline-variant/10 bg-surface-container-low transition-colors hover:border-primary/20">
+        <h4 class="font-bold text-lg mb-2">Do you comply with FERPA / GDPR?</h4>
+        <p class="text-on-surface-variant text-sm leading-relaxed">Yes. Data privacy and regulatory compliance are built directly into our infrastructure. Data is encrypted both at rest and in transit.</p>
+    </div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-neutral-950 w-full py-12 border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1">
+<div class="text-xl font-bold tracking-tighter text-neutral-200 mb-4 font-headline flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+                    OmniPresence
+                </div>
+<p class="text-neutral-500 text-sm leading-relaxed mb-6 max-w-xs">
+                    Redefining institutional efficiency through intelligent automation and rigorous data precision.
+                </p>
+<div class="flex gap-3">
+<!-- Icon Button styled -->
+<button class="inline-flex items-center justify-center rounded-md border border-outline-variant/20 bg-transparent h-9 w-9 text-neutral-400 transition-colors hover:bg-surface-container-low hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50">
+<span class="material-symbols-outlined text-base" data-icon="share">share</span>
+</button>
+<button class="inline-flex items-center justify-center rounded-md border border-outline-variant/20 bg-transparent h-9 w-9 text-neutral-400 transition-colors hover:bg-surface-container-low hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50">
+<span class="material-symbols-outlined text-base" data-icon="public">public</span>
+</button>
+<button class="inline-flex items-center justify-center rounded-md border border-outline-variant/20 bg-transparent h-9 w-9 text-neutral-400 transition-colors hover:bg-surface-container-low hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50">
+<span class="material-symbols-outlined text-base" data-icon="mail">mail</span>
+</button>
+</div>
+</div>
+<div>
+<h4 class="text-neutral-200 font-semibold text-sm tracking-wide uppercase mb-4">Platform</h4>
+<ul class="space-y-3">
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Features</a></li>
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Analytics Engine</a></li>
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Integrations</a></li>
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Enterprise</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-neutral-200 font-semibold text-sm tracking-wide uppercase mb-4">Support</h4>
+<ul class="space-y-3">
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Help Center</a></li>
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">System Status</a></li>
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Documentation</a></li>
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Developer API Logs</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-neutral-200 font-semibold text-sm tracking-wide uppercase mb-4">Legal</h4>
+<ul class="space-y-3">
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Privacy Policy</a></li>
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Terms of Service</a></li>
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Data Security Trust</a></li>
+<li><a class="text-neutral-500 hover:text-primary transition-colors text-sm font-medium" href="#">Cookie Settings</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-8 mt-12 pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-neutral-600 text-sm font-medium flex items-center gap-2">© 2024 OmniPresence Systems. All rights reserved.</p>
+<div class="flex items-center gap-4 text-xs text-neutral-600 font-medium">
+<span>Configured with Shadcn Standards</span>
+<span class="w-1 h-1 rounded-full bg-neutral-700"></span>
+<span>Designed implicitly.</span>
+</div>
+</div>
+</footer>
+</body></html>
